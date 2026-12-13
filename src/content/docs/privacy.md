@@ -3,7 +3,7 @@ title: Privacy and what leaves your machine
 description: Every network request Grimoire can make, who receives it, what it contains, when it happens, and how to turn it off.
 slug: privacy
 order: 25
-updated: 2026-11-06
+updated: 2026-12-13
 ---
 
 # Privacy and what leaves your machine
@@ -38,7 +38,7 @@ Three opt-in features below also run at launch once you turn them on: the Grimoi
 ## Images and links
 
 - Images inside mod descriptions, updates and comments, and inside release notes, load from whatever site the author linked. That site sees your IP when the image shows.
-- Profile pictures load from Steam.
+- Profile pictures load from Steam or Discord (`cdn.discordapp.com`).
 - If the app has no built-in art for a hero (usually a brand new one), the Locker tries deadlock.wiki.
 - Links to GameBanana, GitHub, Discord, Ko-fi and statlocker.gg open in your browser. Grimoire doesn't contact those sites itself.
 
@@ -52,9 +52,9 @@ When you open the Stats tab, Grimoire sends the numeric Steam account ID of each
 
 **Settings > Experimental Features > Grimoire Social.** Off by default. It talks to Grimoire's own server at grimoire-social.slusheliott.workers.dev.
 
-- **Browsing Discover** works without an account.
-- **Signing in** opens your browser on Steam's own sign-in page, so Grimoire never sees your password. It creates a Grimoire Social account tied to your Steam ID, with your Steam display name and avatar. Your session is saved in your system's keychain. On Linux without a keychain it lasts until you close the app.
-- **Publishing** uploads a title, a description, and a share code. The code lists each mod's GameBanana ID and file, its name, original file name and thumbnail link, whether it is on, and the load order. It also carries the profile's crosshair and autoexec commands if it has them, plus your Grimoire version. Mods not from GameBanana are left out.
+- **Browsing and searching Discover** works without an account. Opening Discover or **Settings > Grimoire Social** asks the server which sign-in methods are enabled. Searching or filtering sends your search text, selected tags, hero filter, and sort order to the server.
+- **Signing in** opens your browser on Steam's or Discord's own sign-in page, so Grimoire never sees your password. It creates a Grimoire Social account tied to your Steam ID or Discord ID (using Discord's `identify` scope only), with your display name and avatar. You can link or unlink the other provider under **Settings > Grimoire Social**. Your session is saved in your system's keychain. On Linux without a keychain it lasts until you close the app.
+- **Publishing** uploads a title, a description, optional tags, and a share code. The code lists each mod's GameBanana ID and file, its name, original file name and thumbnail link, whether it is on, and the load order. It also carries the profile's crosshair and autoexec commands if it has them, plus your Grimoire version. Mods not from GameBanana are left out.
 - **Likes and reports** send the profile ID, and a report sends the reason you type.
 - **While the toggle is on**, Grimoire asks for the newest profiles every 2 minutes for as long as it is open, to drive the sidebar badge. If you are signed in, these requests include your session.
 - **If you have signed in before**, Grimoire checks your saved session once at launch, even with the toggle off. To stop it, turn the toggle on, then **Settings > Grimoire Social > Sign out**.
