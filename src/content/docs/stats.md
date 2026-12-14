@@ -3,7 +3,7 @@ title: Player stats
 description: Track ranked score, match history, and hero performance for any Steam account, and understand exactly what gets sent where.
 slug: stats
 order: 15
-updated: 2026-10-11
+updated: 2026-12-13
 ---
 
 # Player stats
@@ -65,7 +65,7 @@ Stats is off by default and sends nothing until you turn it on and add an accoun
 
 - **api.deadlock-api.com** receives the **numeric account ID** of any player you track, to look up their profile, rank, match history, and hero stats. On the Social tab it also receives the IDs of teammates and opponents it is resolving names for.
 - **steamcommunity.com** receives the SteamID64 of each tracked player, to fetch the current display name and avatar.
-- **assets.deadlock-api.com** is asked for hero and rank artwork. No account ID is involved.
+- **api.deadlock-api.com/v1/assets** is asked for hero and rank artwork. No account ID is involved.
 - **statlocker.gg** is only contacted when you click a Statlocker link, which opens in your browser.
 
 Every request carries your IP address and Grimoire's version, as any web request does. No API key, no cookies, no login token, and nothing about your mods.

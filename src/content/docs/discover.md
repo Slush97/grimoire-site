@@ -3,7 +3,7 @@ title: Discover
 description: Browse mod loadouts published by other Grimoire players, import them, and publish your own.
 slug: discover
 order: 23
-updated: 2026-10-11
+updated: 2026-12-13
 ---
 
 # Discover
@@ -71,11 +71,9 @@ There are no comments anywhere in Discover.
 
 ## Background activity
 
-Worth knowing, because it is not obvious: **while Grimoire Social is on, Grimoire checks for new published profiles every 2 minutes for as long as the app is open**, even if you never open Discover. That is what puts the count badge on the Discover tab.
+While **Grimoire Social** is on, Grimoire checks for newly published profiles once at launch (and when you toggle Grimoire Social or NSFW visibility) to drive the sidebar count badge, with no background polling timer. Inside Discover, you can refresh manually.
 
-If you would rather it did not, turn the **Grimoire Social** switch off.
-
-One more detail: if you have ever signed in, Grimoire checks your saved session at startup even with the switch off. **Sign out** in **Settings > Grimoire Social** to stop that. (Turn the switch on first to see that page.)
+If you have signed in before, Grimoire also checks your saved session once at launch while **Grimoire Social** is on. Turning the toggle off or signing out under **Settings > Grimoire Social** stops it.
 
 ## Deleting your account
 
