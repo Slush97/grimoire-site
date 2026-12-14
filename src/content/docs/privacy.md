@@ -16,11 +16,10 @@ Every request shows the receiving server your IP address. Requests to GameBanana
 
 These happen on their own, without a click.
 
-- **Update check (GitHub).** Usually runs twice per launch: when the window loads, and again 5 seconds after start. There is no timer after that. It reads Grimoire's release list and a small version file from github.com. The update library (electron-updater) adds a random ID to these requests. It creates the ID on the first check and saves it as `.updaterId` in Grimoire's data folder. Grimoire itself never receives it. **Turn off:** there is no setting. Installs from apt, AUR, Flatpak, Snap or Nix never check, because your package manager handles updates.
+- **Update check (GitHub).** Usually runs twice per launch: when the window loads, and again 5 seconds after start. There is no timer after that. It reads Grimoire's release list and a small version file from github.com. The update library (electron-updater) adds a random ID to these requests. It creates the ID on the first check and saves it as `.updaterId` in Grimoire's data folder. Grimoire itself never receives it. **Turn off:** switch off **Check for updates automatically** under **Settings > Updates** (also offered on the welcome screen). Installs from apt, AUR, Flatpak, Snap or Nix never check, because your package manager handles updates.
 - **Catalog refresh (GameBanana).** If your local copy of the Deadlock catalog is more than a day old, Grimoire downloads the whole catalog again. Otherwise it asks for the 50 most recently updated Mods, Sounds and WiPs. No setting.
 - **Category lists (GameBanana).** If you have mods from GameBanana, Grimoire downloads GameBanana's category list for each section they come from (Mods, Sounds, WiPs) when its saved copy is missing or more than a day old. The list is the same for everyone, so it doesn't say which mods you have. It's used to show full category paths and to sort mods in the Locker. No setting.
 - **Installed mod check (GameBanana).** The Installed page asks for the current file list of every installed mod that came from GameBanana, at most once per 30 minutes per mod. This lets GameBanana see which mods you have. Thumbnails for your mods also load from GameBanana. **Turn off:** open a mod and turn on **Ignore updates** to skip it.
-- **One font (Google Fonts).** The window loads the font used for the Grimoire title from fonts.googleapis.com and fonts.gstatic.com. A cached copy is reused once you have it. No setting.
 - **Language files (GitHub).** Only if you downloaded a language. Each launch asks raw.githubusercontent.com whether the file changed, and downloads it again only if it did.
 
 Three opt-in features below also run at launch once you turn them on: the Grimoire Social session check, the Discover badge, and match data contribution.
@@ -46,7 +45,7 @@ Three opt-in features below also run at launch once you turn them on: the Grimoi
 
 **Settings > Experimental Features > Stats Dashboard.** Off by default.
 
-When you open the Stats tab, Grimoire sends the numeric Steam account ID of each player you track to api.deadlock-api.com, a community-run service, to get rank and match history. It loads hero and rank data from assets.deadlock-api.com (cached for a day), and each player's public name and avatar from steamcommunity.com. See [player stats](/docs/stats).
+When you open the Stats tab, Grimoire sends the numeric Steam account ID of each player you track to api.deadlock-api.com, a community-run service, to get rank and match history. It loads hero and rank data from api.deadlock-api.com/v1/assets (cached for a day), and each player's public name and avatar from steamcommunity.com. See [player stats](/docs/stats).
 
 ## Grimoire Social and Discover
 
@@ -56,8 +55,8 @@ When you open the Stats tab, Grimoire sends the numeric Steam account ID of each
 - **Signing in** opens your browser on Steam's or Discord's own sign-in page, so Grimoire never sees your password. It creates a Grimoire Social account tied to your Steam ID or Discord ID (using Discord's `identify` scope only), with your display name and avatar. You can link or unlink the other provider under **Settings > Grimoire Social**. Your session is saved in your system's keychain. On Linux without a keychain it lasts until you close the app.
 - **Publishing** uploads a title, a description, optional tags, and a share code. The code lists each mod's GameBanana ID and file, its name, original file name and thumbnail link, whether it is on, and the load order. It also carries the profile's crosshair and autoexec commands if it has them, plus your Grimoire version. Mods not from GameBanana are left out.
 - **Likes and reports** send the profile ID, and a report sends the reason you type.
-- **While the toggle is on**, Grimoire asks for the newest profiles every 2 minutes for as long as it is open, to drive the sidebar badge. If you are signed in, these requests include your session.
-- **If you have signed in before**, Grimoire checks your saved session once at launch, even with the toggle off. To stop it, turn the toggle on, then **Settings > Grimoire Social > Sign out**.
+- **While the toggle is on**, Grimoire checks for newly published profiles once at launch (and when you toggle Grimoire Social or NSFW visibility) to drive the sidebar badge, with no background polling timer. Inside Discover, you can refresh manually. If you are signed in, these requests include your session.
+- **If you have signed in before**, Grimoire checks your saved session once at launch while **Grimoire Social** is on. Turning the toggle off or signing out under **Settings > Grimoire Social** stops it.
 - **Delete account** in the same place removes your account, your likes and your published profiles.
 
 Copying a share code or exporting a profile file uploads nothing. See [Discover](/docs/discover).
@@ -88,9 +87,7 @@ Grimoire talks only to the Discord app on your machine. It tells Discord which p
 
 ## Things Electron does on its own
 
-Grimoire is built on Electron. On Windows and Linux, Electron downloads a spell-check dictionary for your system language from Google's servers and keeps it on disk. It sends nothing you type. Grimoire doesn't turn this off.
-
-Electron's crash reporter is not enabled. Crash information stays on your machine.
+Grimoire is built on Electron. Electron's spell-check dictionary downloads are turned off, and Electron's crash reporter is not enabled. Crash information stays on your machine.
 
 ## Bug reports
 
